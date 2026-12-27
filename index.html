@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#071a10">
+<meta name="description" content="ركلة الحياة — حياتك على ركلة جزاء! اختر لاعبك وسدّد: هدف = تعيش، ضاعت = تودّع.">
+<title>ركلة الحياة ⚽💀</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-item"><span class="lbl">سلسلة النجاة</span><span id="streak">0</span></div>
+    <div class="hud-item"><span class="lbl">الأفضل</span><span id="best">0</span></div>
+    <div class="hud-item round-box"><span class="lbl">الركلة</span><span id="round">1</span></div>
+    <button id="muteBtn" class="icon-btn" aria-label="كتم الصوت" title="كتم الصوت">🔊</button>
+  </header>
+
+  <main id="stage">
+    <!-- Player selection -->
+    <section id="selectScreen" class="screen">
+      <div class="hero">
+        <h1>ركلة الحياة <span class="ball">⚽</span></h1>
+        <p class="hook">حياتك على ركلة جزاء! اختر لاعبك لتسديدها — هدف = تعيش 🟢⚽، ضاعت = تودّع 💀</p>
+      </div>
+
+      <div id="followGate" class="follow-gate">
+        <div class="gate-lock">🔒</div>
+        <p class="follow-msg">لفتح اللعبة واختيار لاعبك، تابع حسابنا على X أولاً 👇</p>
+        <a id="followXBtn" class="btn x-follow" href="https://x.com/intent/follow?screen_name=Alaadin32" target="_blank" rel="noopener">متابعة <bdi dir="ltr">@Alaadin32</bdi> على 𝕏</a>
+        <p id="followStatus" class="follow-status" hidden>جاري التحقق من المتابعة...</p>
+      </div>
+
+      <div class="select-head">
+        <h2>اختر منفّذ الركلة</h2>
+        <span class="count-badge">20 نجماً</span>
+      </div>
+      <div id="playersGrid" class="players-grid locked" aria-label="قائمة اللاعبين"></div>
+      <p class="keeper-intro">🧤 في المرمى: <b>أندريه لونين (#13)</b> — «لن أسمح لك بالتسجيل»</p>
+      <p class="best-line">أفضل سلسلة نجاة: <span id="bestSelect">0</span> 🔥</p>
+    </section>
+
+    <!-- Kick -->
+    <section id="playScreen" class="screen" hidden>
+      <div id="playerBar" class="player-bar"></div>
+      <div id="keeperHud" class="keeper-hud">🧤 الحارس: <b>أندريه لونين (#13)</b></div>
+      <div id="canvasWrap">
+        <canvas id="game" aria-label="ملعب ركلة الجزاء"></canvas>
+        <div id="banner" class="banner" hidden></div>
+      </div>
+      <div id="timingWrap" class="timing-wrap" hidden>
+        <div class="timing-label">مؤشر الأعصاب 💓 — اضغط عندما يكون المؤشر في المنطقة الخضراء!</div>
+        <div id="timingBar" class="timing-bar">
+          <div class="zone red"></div>
+          <div id="zYellowL" class="zone yellow"></div>
+          <div id="zGreen" class="zone green"></div>
+          <div id="zYellowR" class="zone yellow"></div>
+          <div class="zone red"></div>
+          <div id="marker" class="marker"></div>
+        </div>
+      </div>
+      <div id="hint" class="hint">اختر زاوية من زوايا المرمى الخمس 🎯</div>
+      <button id="backBtn" class="btn ghost small">↩ غيّر اللاعب</button>
+    </section>
+
+    <!-- Result -->
+    <section id="resultScreen" class="overlay" hidden>
+      <div id="resultCard" class="card result">
+        <div id="resultEmoji" class="result-emoji">⚽</div>
+        <h2 id="resultTitle">عشت! 🟢⚽</h2>
+        <p id="resultReason" class="reason"></p>
+        <div id="resultPlayer" class="result-player"></div>
+        <p id="resultLine" class="line"></p>
+        <div class="stats">
+          <div><span>سلسلة النجاة</span><b id="resStreak">0</b></div>
+          <div><span>أفضل سلسلة</span><b id="resBest">0</b></div>
+        </div>
+        <p id="newBest" class="newbest" hidden>🏆 رقم قياسي جديد!</p>
+        <div id="winActions" class="actions">
+          <button id="nextBtn" class="btn primary">الركلة التالية (أصعب) 🔥</button>
+          <button id="changeBtnWin" class="btn ghost">غيّر اللاعب</button>
+          <a id="shareWin" class="btn share" href="#" target="_blank" rel="noopener">شارك نجاتك على X 𝕏</a>
+        </div>
+        <div id="loseActions" class="actions" hidden>
+          <button id="retryBtn" class="btn primary">حاول مجدداً 🔁</button>
+          <button id="changeBtnLose" class="btn ghost">اختر لاعباً آخر</button>
+          <a id="shareLose" class="btn share" href="#" target="_blank" rel="noopener">شارك مصيرك على X 𝕏</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="foot">ركلة الحياة • <bdi dir="ltr">@Alaadin32</bdi></footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
